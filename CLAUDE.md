@@ -62,11 +62,12 @@ docs/design/mvp_scope.md (1 clase: Guerrero, nivel máx. 10, 1 zona, sin
 encantamiento en el MVP). Pendientes: valores numéricos de balance.
 * Módulo completado: network (transporte WebSocket + enrutado). Handshake
 hello/welcome verificado. Ver docs/design/modulo_red.md.
-* Módulo IMPLEMENTADO y commiteado, con VERIFICACIÓN RUNTIME PENDIENTE:
+* Módulo COMPLETADO y VERIFICADO end-to-end (2026-07-28, en la laptop):
 auth + db (registro/login, persistencia de cuenta/personaje en PostgreSQL,
-sesión en Redis). Ver docs/design/modulo_auth.md. Verificado hasta ahora:
-typecheck limpio y hashing scrypt. FALTA probar register/login/persistencia
-de extremo a extremo con las bases levantadas.
+sesión en Redis). Ver docs/design/modulo_auth.md. Verificación runtime OK:
+typecheck limpio, hashing scrypt, y test-auth-client.mjs pasa todo (registro,
+persistencia del personaje tras reconexión, login correcto, y contraseña mala
+rechazada con error genérico que no filtra existencia de usuario).
 * Cómo verificar auth (pasos exactos): (1) en la raíz, `docker compose up -d`
 (levanta Postgres 16 + Redis 7); (2) copiar server/.env.example a server/.env;
 (3) `cd server && npm install && npm run dev`; (4) en otra terminal,
@@ -79,7 +80,6 @@ Docker del PC de escritorio quedó inservible por un bug de sockets AF_UNIX en
 Windows (cascada de sockets huérfanos indeleteables). En la laptop la
 virtualización funciona y Docker arranca limpio. Abrir el puerto 8080 en el
 Firewall de la laptop para el cliente; Postgres/Redis quedan internos.
-* Próximo paso: (1) verificar auth en la laptop; luego (2) diseñar e
-implementar el módulo movement — primer sistema en tiempo real, donde nace el
-game loop (~15 ticks/s).
+* Próximo paso: diseñar e implementar el módulo movement — primer sistema en
+tiempo real, donde nace el game loop (~15 ticks/s). Auth ya quedó verificado.
 
