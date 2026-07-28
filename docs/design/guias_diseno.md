@@ -298,3 +298,41 @@ por su brillo:
 ### 6.4 Atajos de interfaz
 I: Inventario. K: Habilidades. C: Ficha de personaje. Q: Misiones.
 M: Mapa/minimapa. F: Lista de amigos. G: Ventana de gremio.
+
+## 7. Sistema integrado del juego: Zetta (resumen general)
+
+### 7.1 Generalidades y progresión
+- Nombre del juego: Zetta.
+- Nivel máximo (Level Cap): 70.
+- Moneda base: Kripv.
+- Rareza de equipamiento: Común, Raro, Épico, Legendario, Ultra, Absolute.
+
+### 7.2 Clases y evoluciones
+5 clases principales con 3 hitos de evolución mediante misiones (nivel 20,
+45 y 65) — ver sección 2 para el detalle completo de cada clase.
+
+### 7.3 Encantamiento y brillo
+Refinamiento de +0 a +15 (NO +10) usando Pergaminos, Protectores y Piedras
+de la Suerte — ver sección 5 para el detalle completo de probabilidades y
+la escala de brillo (incluyendo el tramo final +10 a +15 con rayas negras).
+
+### 7.4 PvP y Karma
+- Activación de PK (Player Kill) a partir de nivel 20.
+- Atacar inocentes acumula Puntos de Infamia (Karma Negativo).
+- Penalizaciones de Karma: mayor riesgo de perder durabilidad/objetos al
+  morir, y hostilidad de guardias en ciudades.
+
+### 7.5 Gremios y asedios (GvG)
+- Creación de gremio a nivel 20, pagando un costo en Kripv.
+- Asedios semanales por el control del Castillo de Zetta.
+- Beneficios: recaudación de impuestos en Kripv y acceso a mazmorras
+  exclusivas.
+
+### 7.6 Economía, mascotas y monturas
+- Tiendas personales y Casa de Subastas centralizada en Kripv.
+- Mascotas (Pets): recogida automática de Kripv/botín y bonificadores
+  pasivos.
+- Monturas: incremento de velocidad de movimiento en el mapa.
+
+### 7.7 Jugabilidad y controles
+Ver sección 6 para el detalle completo de cámara, movimiento y atajos.
