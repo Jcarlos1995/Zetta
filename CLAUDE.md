@@ -80,6 +80,18 @@ Docker del PC de escritorio quedó inservible por un bug de sockets AF_UNIX en
 Windows (cascada de sockets huérfanos indeleteables). En la laptop la
 virtualización funciona y Docker arranca limpio. Abrir el puerto 8080 en el
 Firewall de la laptop para el cliente; Postgres/Redis quedan internos.
-* Próximo paso: diseñar e implementar el módulo movement — primer sistema en
-tiempo real, donde nace el game loop (~15 ticks/s). Auth ya quedó verificado.
+* Módulo COMPLETADO y VERIFICADO end-to-end (2026-07-28, en la laptop):
+movement — primer sistema en tiempo real; aquí nace el game loop (~15 Hz).
+Modelo: cliente envía INTENCIÓN (moveInput {dirX,dirY} en [-1,1]), el servidor
+integra la posición (velocidad fija 200 u/s, zona 0..1000, dt real) y difunde
+un worldSnapshot completo cada tick. Spawn explícito con enterWorld; posición
+viva en memoria (ZoneState), persistida a Postgres solo al desconectar. Ver
+docs/design/modulo_movement.md. Verificación runtime OK: typecheck limpio y
+test-movement-client.mjs pasa todo (2 clientes se ven, movimiento acotado por
+MOVE_SPEED y por la zona, quieto sin input, y posición persistida al reconectar).
+* Cómo verificar movement: con las bases y el server arriba (ver pasos de auth),
+`node scripts/test-movement-client.mjs`.
+* Próximo paso: diseñar e implementar el módulo world — mobs en la zona con HP
+y respawn (paso 4 del orden en mvp_scope.md). ZoneState de movement es la base
+del "mundo vivo" que world extenderá.
 

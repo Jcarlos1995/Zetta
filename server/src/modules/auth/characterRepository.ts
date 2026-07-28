@@ -51,3 +51,18 @@ export async function findCharacterByAccountId(
   );
   return res.rows[0] ?? null;
 }
+
+/**
+ * Guarda la posición de un personaje. La usa `movement` al desconectar (y en
+ * el autosave), NO cada tick: la posición viva está en memoria en el servidor.
+ */
+export async function updateCharacterPosition(
+  characterId: string,
+  x: number,
+  y: number,
+): Promise<void> {
+  await pool.query(
+    `UPDATE characters SET pos_x = $2, pos_y = $3 WHERE id = $1`,
+    [characterId, x, y],
+  );
+}

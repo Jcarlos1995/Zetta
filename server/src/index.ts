@@ -15,6 +15,9 @@ import { testConnection } from "./db/pool.js";
 import { initSchema } from "./db/schema.js";
 import { connectRedis } from "./cache/redis.js";
 import { registerAuthHandlers } from "./modules/auth/authHandlers.js";
+import { ZoneState } from "./modules/movement/zoneState.js";
+import { registerMovementHandlers } from "./modules/movement/movementHandlers.js";
+import { startGameLoop } from "./modules/movement/gameLoop.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
 
@@ -30,6 +33,12 @@ async function main(): Promise<void> {
   // 2. Red + módulos.
   const net = createNetworkServer(PORT);
   registerAuthHandlers(net.router);
+
+  // 3. Mundo en tiempo real: estado de la zona + handlers + game loop.
+  const zone = new ZoneState();
+  registerMovementHandlers(net, zone);
+  startGameLoop(zone);
+  console.log("[movement] game loop iniciado");
 }
 
 main().catch((err) => {

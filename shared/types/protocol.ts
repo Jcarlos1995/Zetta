@@ -17,10 +17,17 @@
 // ============================================================================
 
 /** Mensajes que el CLIENTE envía al SERVIDOR. */
-export type ClientMessageType = "register" | "login";
+export type ClientMessageType =
+  | "register"
+  | "login"
+  | "enterWorld"
+  | "moveInput";
 
 /** Mensajes que el SERVIDOR envía al CLIENTE. */
-export type ServerMessageType = "authResult";
+export type ServerMessageType =
+  | "authResult"
+  | "enterWorldResult"
+  | "worldSnapshot";
 
 // ============================================================================
 // Envoltura común: todo mensaje viaja como { type, payload }.
@@ -67,4 +74,56 @@ export interface AuthResultPayload {
   sessionToken?: string;
   /** Personaje autenticado (solo si success = true). */
   character?: CharacterSnapshot;
+}
+
+// ============================================================================
+// Payloads — módulo movement
+// ============================================================================
+
+/**
+ * `enterWorld` (cliente -> servidor): pide aparecer (spawn) en la zona única.
+ * No lleva datos; la identidad ya vive en la conexión autenticada. Se usa un
+ * objeto vacío para respetar la envoltura `{ type, payload }`.
+ */
+export type EnterWorldPayload = Record<string, never>;
+
+/**
+ * `moveInput` (cliente -> servidor): INTENCIÓN de movimiento, no posición.
+ * Cada componente en [-1, 1]; el servidor normaliza (magnitud máx. 1) e integra
+ * la posición él mismo. "Último gana": solo cuenta el más reciente por tick.
+ */
+export interface MoveInputPayload {
+  dirX: number;
+  dirY: number;
+}
+
+/** Vista de un jugador dentro de un snapshot de mundo. */
+export interface PlayerSnapshot {
+  characterId: string;
+  name: string;
+  x: number;
+  y: number;
+}
+
+/**
+ * `worldSnapshot` (servidor -> cliente): estado autoritativo de la zona en un
+ * tick. Se envía cada tick (~15 Hz) y también inmediatamente tras el spawn.
+ * Contiene a TODOS los jugadores presentes; el cliente deduce altas y bajas
+ * comparando qué `characterId` aparecen o desaparecen entre snapshots.
+ */
+export interface WorldSnapshotPayload {
+  tick: number;
+  players: PlayerSnapshot[];
+}
+
+/**
+ * `enterWorldResult` (servidor -> cliente): confirma el spawn. `you` indica
+ * cuál de los personajes del snapshot es el propio (para cámara / distinguirse).
+ */
+export interface EnterWorldResultPayload {
+  success: boolean;
+  /** Motivo del fallo (solo si success = false). */
+  error?: string;
+  /** characterId propio (solo si success = true). */
+  you?: string;
 }
