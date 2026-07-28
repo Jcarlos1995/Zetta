@@ -34,6 +34,10 @@ func _build_scenery() -> void:
 	ground.position = Vector2.ZERO
 	ground.size = Vector2(ZONE_SIZE, ZONE_SIZE)
 	ground.z_index = -10
+	# ColorRect es un Control y por defecto tiene mouse_filter = STOP: al cubrir
+	# toda la zona se tragaría TODOS los clics en la fase GUI, y _unhandled_input
+	# nunca llegaría a ejecutarse (el ataque por clic quedaría muerto).
+	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ground)
 
 	_camera = Camera2D.new()
