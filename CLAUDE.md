@@ -121,9 +121,20 @@ test-combat-client.mjs (rango, cooldown, muerte, XP, respawn, persistencia);
 regresión de auth/movement/world en verde.
 * Cómo verificar combat: `npx tsx scripts/test-combat-math.ts` y
 `node scripts/test-combat-client.mjs`.
-* Próximo paso: cliente Godot mínimo (diseño en curso: WASD libre → moveInput;
-renderizar worldSnapshot: jugadores + mobs; login con cuenta de la web; clic
-sobre mob + attack). Conexión desde el escritorio: ws://192.168.1.13:8080
-(IP laptop; requiere regla de firewall de entrada TCP 8080, perfil privado).
-Después del cliente: módulo inventory + drop (paso 6) y chat (paso 7).
+* Cliente Godot mínimo IMPLEMENTADO (2026-07-28, en la laptop), con
+VERIFICACIÓN RUNTIME PENDIENTE (en la laptop no hay Godot; probar en el
+escritorio). Login/registro, mundo con reconciliación de worldSnapshot
+(jugadores + mobs, interpolación), WASD libre → moveInput, clic sobre mob →
+attack, daño flotante y HUD nivel/XP. UI construida por código; escenas
+mínimas. Ver docs/design/modulo_cliente.md. La URL del servidor está en
+client/scripts/networking/network_client.gd (SERVER_URL): ws://192.168.1.13:8080
+(IP LAN de la laptop; usar ws://localhost:8080 si el server corre local).
+* Cómo verificar el cliente (en el escritorio): (1) en la laptop, crear la regla
+de firewall (PowerShell admin): New-NetFirewallRule -DisplayName "Zetta MMORPG
+8080" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile
+Private; (2) en el escritorio, git pull y abrir client/ con Godot 4.3+; (3) F5:
+login con una cuenta (o crearla), moverse con WASD, matar un slime a clics
+(daño flotante, respawn 5 s, XP en el HUD). Con 2 clientes: verse mutuamente.
+* Próximo paso: verificar el cliente en el escritorio; luego módulo inventory +
+drop (paso 6: Kripv e ítems al morir el mob, recogida) y chat (paso 7).
 

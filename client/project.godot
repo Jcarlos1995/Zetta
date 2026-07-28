@@ -7,8 +7,18 @@ config_version=5
 [application]
 
 config/name="MMORPG - Zetta"
+run/main_scene="res://scenes/ui/login.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/description="Cliente Godot 4 del MMORPG. Solo renderiza y envía inputs; el servidor es autoritativo."
+
+[autoload]
+
+NetworkClient="*res://scripts/networking/network_client.gd"
+
+[display]
+
+window/size/viewport_width=1024
+window/size/viewport_height=600
 
 [rendering]
 
