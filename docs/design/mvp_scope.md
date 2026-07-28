@@ -1,6 +1,6 @@
 # MVP Scope — Alcance mínimo jugable
 
-> **Estado: PROPUESTA v0 — pendiente de confirmación del desarrollador.**
+> **Estado: CONFIRMADO v1 (2026-07-28).**
 > Este documento define qué se construye PRIMERO y, sobre todo, qué se
 > RECORTA del diseño completo (ver `guias_diseno.md`) para llegar cuanto
 > antes a algo jugable con pocos jugadores conectados a la vez.
@@ -100,17 +100,16 @@ antes de programar (CLAUDE.md regla 3). Se construye de "abajo" (infra) hacia
 
 ---
 
-## Decisiones abiertas (necesito tu input)
+## Decisiones confirmadas (2026-07-28)
 
-1. **¿Qué clase implementamos primero?** Recomiendo **Guerrero (Blader)**:
-   cuerpo a cuerpo, sin proyectiles ni curación, es el combate más simple de
-   sincronizar. La Arquera (proyectiles) o la Mística (curas/AoE) añaden
-   complejidad de red que conviene dejar para después.
-2. **Nivel máximo del MVP:** propuse **10**. ¿Te sirve o prefieres otro?
-3. **Tick rate del servidor** (frecuencia de actualización de estado):
-   propongo empezar en **~10-15 ticks/segundo** para local. Se ajusta luego.
-4. **¿Encantamiento mínimo dentro del MVP o ya en Fase 1?** Recomiendo
-   **Fase 1**, como módulo aislado, una vez el core loop funcione.
+1. **Primera clase: Guerrero (Blader).** Cuerpo a cuerpo, sin proyectiles ni
+   curación: el combate más simple de sincronizar. El resto de clases entra
+   en Fase 1+.
+2. **Nivel máximo del MVP: 10.** Curva corta; subir el cap queda para Fase 2.
+3. **Tick rate del servidor: ~15 ticks/segundo** (una actualización de estado
+   cada ~66 ms) para desarrollo local. Se ajustará según medición.
+4. **Encantamiento: Fase 1**, como módulo aislado, una vez el core loop
+   funcione. Fuera del MVP.
 
 ---
 
