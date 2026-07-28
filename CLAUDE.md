@@ -56,9 +56,13 @@ Consultar ese archivo antes de programar cualquier módulo relacionado.
 
 (Actualizar esta sección a medida que avance el desarrollo)
 
-* Fase: planificación inicial — diseño de sistemas completado, aún no se ha
-definido el MVP scope ni los valores numéricos concretos de balance
-(stats por rareza, daño base por clase, etc.).
-* Módulo en desarrollo: ninguno todavía.
-* Próximo paso: definir MVP scope y los rangos de stats por rareza.
+* Fase: desarrollo del MVP. Estructura del proyecto creada (client/ Godot 4,
+server/ Node+TS, shared/, docs/). MVP scope confirmado en
+docs/design/mvp_scope.md (1 clase: Guerrero, nivel máx. 10, 1 zona, sin
+encantamiento en el MVP). Pendientes: valores numéricos de balance.
+* Módulo completado: network (transporte WebSocket + enrutado). Handshake
+hello/welcome verificado. Ver docs/design/modulo_red.md.
+* Módulo en desarrollo: ninguno (siguiente: auth + db).
+* Próximo paso: diseñar e implementar el módulo auth + db (login y
+persistencia de cuenta/personaje en PostgreSQL, sesión en Redis).
 
