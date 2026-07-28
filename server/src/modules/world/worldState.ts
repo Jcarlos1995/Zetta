@@ -53,6 +53,15 @@ export class WorldState {
   }
 
   /**
+   * Lectura del estado de un mob (posición, plantilla, vida). La usa `combat`
+   * para validar rango y leer defensa/XP. NO modificar el estado devuelto desde
+   * fuera: el daño entra solo por `damageMob`.
+   */
+  get(mobId: string): MobState | undefined {
+    return this.mobs.get(mobId);
+  }
+
+  /**
    * Aplica `amount` de daño a un mob. Lo llamará `combat` con la cantidad ya
    * calculada en el servidor. Si el HP llega a 0, marca muerte y agenda respawn.
    */

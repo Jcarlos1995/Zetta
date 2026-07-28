@@ -16,6 +16,10 @@ export interface MobTemplate {
   level: number;
   /** Vida máxima (y con la que reaparece). */
   maxHp: number;
+  /** Defensa física: se resta del ataque antes de aplicar daño (mínimo 1). */
+  defense: number;
+  /** XP que otorga al morir (la reparte `combat`). */
+  xpReward: number;
   /** Milisegundos que tarda en revivir tras morir. */
   respawnMs: number;
 }
@@ -36,6 +40,8 @@ const SLIME: MobTemplate = {
   name: "Slime",
   level: 1,
   maxHp: 30,
+  defense: 3,
+  xpReward: 25,
   respawnMs: 5_000,
 };
 
@@ -44,6 +50,8 @@ const LOBO: MobTemplate = {
   name: "Lobo",
   level: 3,
   maxHp: 60,
+  defense: 6,
+  xpReward: 60,
   respawnMs: 8_000,
 };
 

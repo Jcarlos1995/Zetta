@@ -53,6 +53,21 @@ export async function findCharacterByAccountId(
 }
 
 /**
+ * Guarda nivel y experiencia. La usa `combat` cada vez que el jugador mata un
+ * mob (evento poco frecuente: escritura directa, sin batching en el MVP).
+ */
+export async function updateCharacterProgress(
+  characterId: string,
+  level: number,
+  experience: number,
+): Promise<void> {
+  await pool.query(
+    `UPDATE characters SET level = $2, experience = $3 WHERE id = $1`,
+    [characterId, level, experience],
+  );
+}
+
+/**
  * Guarda la posición de un personaje. La usa `movement` al desconectar (y en
  * el autosave), NO cada tick: la posición viva está en memoria en el servidor.
  */

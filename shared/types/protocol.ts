@@ -21,13 +21,16 @@ export type ClientMessageType =
   | "register"
   | "login"
   | "enterWorld"
-  | "moveInput";
+  | "moveInput"
+  | "attack";
 
 /** Mensajes que el SERVIDOR envía al CLIENTE. */
 export type ServerMessageType =
   | "authResult"
   | "enterWorldResult"
-  | "worldSnapshot";
+  | "worldSnapshot"
+  | "attackResult"
+  | "combatEvent";
 
 // ============================================================================
 // Envoltura común: todo mensaje viaja como { type, payload }.
@@ -139,4 +142,47 @@ export interface EnterWorldResultPayload {
   error?: string;
   /** characterId propio (solo si success = true). */
   you?: string;
+}
+
+// ============================================================================
+// Payloads — módulo combat
+// ============================================================================
+
+/**
+ * `attack` (cliente -> servidor): ataque básico sobre un mob. El cliente SOLO
+ * elige el objetivo; el daño, el crítico y la XP los decide el servidor
+ * (regla 7: todo el RNG es del servidor).
+ */
+export interface AttackPayload {
+  targetMobId: string;
+}
+
+/**
+ * `attackResult` (servidor -> cliente): respuesta directa al atacante. En caso
+ * de fallo de validación (rango, cooldown, objetivo inválido) trae el motivo.
+ */
+export interface AttackResultPayload {
+  success: boolean;
+  /** Motivo del fallo (solo si success = false). */
+  error?: string;
+}
+
+/**
+ * `combatEvent` (servidor -> cliente): un golpe resuelto, difundido a TODA la
+ * zona para que cada cliente muestre números de daño y feedback. Los campos
+ * attackerLevel/attackerExperience reflejan la progresión tras el golpe (útiles
+ * sobre todo para el propio atacante).
+ */
+export interface CombatEventPayload {
+  /** characterId del atacante. */
+  attackerId: string;
+  mobId: string;
+  damage: number;
+  crit: boolean;
+  killed: boolean;
+  mobHpLeft: number;
+  /** XP otorgada por este golpe (0 si el mob no murió). */
+  xpGained: number;
+  attackerLevel: number;
+  attackerExperience: number;
 }

@@ -24,6 +24,9 @@ export interface PlayerState {
   /** Última intención de movimiento recibida (se aplica en cada tick). */
   inputX: number;
   inputY: number;
+  /** Progresión en vivo (la actualiza `combat` al matar; se persiste al matar). */
+  level: number;
+  experience: number;
 }
 
 /** Jugadores actualmente presentes en la zona. */

@@ -20,6 +20,7 @@ import { ZoneState } from "./modules/movement/zoneState.js";
 import { registerMovementHandlers } from "./modules/movement/movementHandlers.js";
 import { WorldState } from "./modules/world/worldState.js";
 import { startZoneSimulation } from "./modules/world/zoneSimulation.js";
+import { registerCombatHandlers } from "./modules/combat/combatHandlers.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
 
@@ -42,6 +43,7 @@ async function main(): Promise<void> {
   const zone = new ZoneState();
   const world = new WorldState();
   registerMovementHandlers(net, zone);
+  registerCombatHandlers(net, zone, world);
   startZoneSimulation(zone, world);
   console.log(`[world] simulación de zona iniciada (${world.total} mobs)`);
 }

@@ -77,6 +77,8 @@ async function handleEnterWorld(
     y,
     inputX: 0,
     inputY: 0,
+    level: character.level,
+    experience: Number(character.experience),
   });
 
   sendEnterWorldResult(conn, { success: true, you: character.id });

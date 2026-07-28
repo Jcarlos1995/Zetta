@@ -107,7 +107,23 @@ daño→muerte→respawn con tsx) pasan; auth y movement siguen verdes tras el r
 * Web de registro (subida desde el escritorio, verificada en la laptop): el mismo
 servidor sirve HTTP (GET /register, POST /api/register) y WS en el puerto 8080;
 authService.ts es el núcleo compartido web+juego. Ver docs/design/modulo_web_registro.md.
-* Próximo paso: diseñar e implementar el módulo combat (paso 5): selección de
-objetivo + ataque básico; el servidor calcula daño y llama a world.damageMob.
-Antes: conectar el cliente Godot del escritorio para ver el mundo en pantalla.
+* Módulo COMPLETADO y VERIFICADO end-to-end (2026-07-28, en la laptop):
+combat — ataque básico sobre mobs (paso 5). El cliente solo envía
+attack{targetMobId}; el servidor valida (autenticado, cooldown 800ms, mob vivo,
+rango 80u) y calcula el daño con RNG propio: D = max(1, (ATK−def)) × M_crit × V,
+con ATK = 10+nivel×3, crit 10% ×1.5, V ±5% (versión MVP de la spec completa de
+combate Zetta; misma forma de ecuación, piezas recortadas documentadas). XP por
+last-hit (slime 25, lobo 60), curva xpToNext = nivel×100, cap nivel 10,
+persistencia inmediata de nivel/exp al matar. Mensajes nuevos: attack,
+attackResult, combatEvent (difundido a la zona). Ver docs/design/modulo_combat.md.
+Verificación OK: test-combat-math.ts (fórmula con RNG forzado, XP/cap) y
+test-combat-client.mjs (rango, cooldown, muerte, XP, respawn, persistencia);
+regresión de auth/movement/world en verde.
+* Cómo verificar combat: `npx tsx scripts/test-combat-math.ts` y
+`node scripts/test-combat-client.mjs`.
+* Próximo paso: cliente Godot mínimo (diseño en curso: WASD libre → moveInput;
+renderizar worldSnapshot: jugadores + mobs; login con cuenta de la web; clic
+sobre mob + attack). Conexión desde el escritorio: ws://192.168.1.13:8080
+(IP laptop; requiere regla de firewall de entrada TCP 8080, perfil privado).
+Después del cliente: módulo inventory + drop (paso 6) y chat (paso 7).
 
