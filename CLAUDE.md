@@ -62,7 +62,24 @@ docs/design/mvp_scope.md (1 clase: Guerrero, nivel máx. 10, 1 zona, sin
 encantamiento en el MVP). Pendientes: valores numéricos de balance.
 * Módulo completado: network (transporte WebSocket + enrutado). Handshake
 hello/welcome verificado. Ver docs/design/modulo_red.md.
-* Módulo en desarrollo: ninguno (siguiente: auth + db).
-* Próximo paso: diseñar e implementar el módulo auth + db (login y
-persistencia de cuenta/personaje en PostgreSQL, sesión en Redis).
+* Módulo IMPLEMENTADO y commiteado, con VERIFICACIÓN RUNTIME PENDIENTE:
+auth + db (registro/login, persistencia de cuenta/personaje en PostgreSQL,
+sesión en Redis). Ver docs/design/modulo_auth.md. Verificado hasta ahora:
+typecheck limpio y hashing scrypt. FALTA probar register/login/persistencia
+de extremo a extremo con las bases levantadas.
+* Cómo verificar auth (pasos exactos): (1) en la raíz, `docker compose up -d`
+(levanta Postgres 16 + Redis 7); (2) copiar server/.env.example a server/.env;
+(3) `cd server && npm install && npm run dev`; (4) en otra terminal,
+`node scripts/test-auth-client.mjs`. Debe registrar, reconectar, loguear,
+confirmar persistencia del personaje y que una contraseña mala falla.
+* Arquitectura de pruebas (decisión 2026-07-28): la LAPTOP hace de SERVIDOR
+(corre el server Node + Docker con Postgres/Redis); el PC de escritorio hará
+de CLIENTE (Godot) conectándose a ws://<IP-de-la-laptop>:8080. Motivo: el
+Docker del PC de escritorio quedó inservible por un bug de sockets AF_UNIX en
+Windows (cascada de sockets huérfanos indeleteables). En la laptop la
+virtualización funciona y Docker arranca limpio. Abrir el puerto 8080 en el
+Firewall de la laptop para el cliente; Postgres/Redis quedan internos.
+* Próximo paso: (1) verificar auth en la laptop; luego (2) diseñar e
+implementar el módulo movement — primer sistema en tiempo real, donde nace el
+game loop (~15 ticks/s).
 
