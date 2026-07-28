@@ -91,7 +91,23 @@ test-movement-client.mjs pasa todo (2 clientes se ven, movimiento acotado por
 MOVE_SPEED y por la zona, quieto sin input, y posición persistida al reconectar).
 * Cómo verificar movement: con las bases y el server arriba (ver pasos de auth),
 `node scripts/test-movement-client.mjs`.
-* Próximo paso: diseñar e implementar el módulo world — mobs en la zona con HP
-y respawn (paso 4 del orden en mvp_scope.md). ZoneState de movement es la base
-del "mundo vivo" que world extenderá.
+* Módulo COMPLETADO y VERIFICADO end-to-end (2026-07-28, en la laptop):
+world — mobs en la zona única (2 tipos: slime/lobo, 5 spawns fijos), con HP,
+muerte y respawn simple por temporizador. Estado volátil en memoria (WorldState),
+NO en BD. Expone damageMob(id,n) para que combat aplique daño (regla 7: world
+guarda HP, combat calcula daño). Ver docs/design/modulo_world.md. DECISIÓN
+ARQUITECTÓNICA: el game loop subió de movement a world/zoneSimulation.ts (ahora
+simula toda la zona: integra jugadores + respawnea mobs + difunde un snapshot
+combinado players+mobs cada tick). movement quedó con funciones puras en
+playerSimulation.ts (gameLoop.ts eliminado). Verificación OK: typecheck limpio,
+test-world-client.mjs (presencia de 5 mobs) y test-world-respawn.ts (ciclo
+daño→muerte→respawn con tsx) pasan; auth y movement siguen verdes tras el refactor.
+* Cómo verificar world: `node scripts/test-world-client.mjs` y
+`npx tsx scripts/test-world-respawn.ts`.
+* Web de registro (subida desde el escritorio, verificada en la laptop): el mismo
+servidor sirve HTTP (GET /register, POST /api/register) y WS en el puerto 8080;
+authService.ts es el núcleo compartido web+juego. Ver docs/design/modulo_web_registro.md.
+* Próximo paso: diseñar e implementar el módulo combat (paso 5): selección de
+objetivo + ataque básico; el servidor calcula daño y llama a world.damageMob.
+Antes: conectar el cliente Godot del escritorio para ver el mundo en pantalla.
 

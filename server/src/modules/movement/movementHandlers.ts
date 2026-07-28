@@ -17,7 +17,6 @@ import type {
 import { findCharacterByAccountId, updateCharacterPosition }
   from "../auth/characterRepository.js";
 import type { ZoneState } from "./zoneState.js";
-import { buildWorldSnapshot } from "./gameLoop.js";
 import { SPAWN_X, SPAWN_Y } from "./constants.js";
 
 // --- helpers ---------------------------------------------------------------
@@ -81,8 +80,9 @@ async function handleEnterWorld(
   });
 
   sendEnterWorldResult(conn, { success: true, you: character.id });
-  // Snapshot inicial inmediato (no esperar hasta ~66 ms al próximo tick).
-  conn.send(buildWorldSnapshot(zone, 0));
+  // El primer worldSnapshot (con jugadores y mobs) llega en el próximo tick de
+  // la simulación de zona (≤66 ms); no lo construimos aquí para no acoplar
+  // `movement` al armado del snapshot combinado, que ahora vive en `world`.
   console.log(`[movement] ${character.name} entró a la zona (total: ${zone.size})`);
 }
 

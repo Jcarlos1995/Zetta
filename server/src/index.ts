@@ -18,7 +18,8 @@ import { registerAuthHandlers } from "./modules/auth/authHandlers.js";
 import { createHttpHandler } from "./web/httpRoutes.js";
 import { ZoneState } from "./modules/movement/zoneState.js";
 import { registerMovementHandlers } from "./modules/movement/movementHandlers.js";
-import { startGameLoop } from "./modules/movement/gameLoop.js";
+import { WorldState } from "./modules/world/worldState.js";
+import { startZoneSimulation } from "./modules/world/zoneSimulation.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
 
@@ -36,11 +37,13 @@ async function main(): Promise<void> {
   const net = createNetworkServer(PORT, createHttpHandler());
   registerAuthHandlers(net.router);
 
-  // 3. Mundo en tiempo real: estado de la zona + handlers + game loop.
+  // 3. Mundo en tiempo real: jugadores (movement) + mobs (world), simulados y
+  // difundidos por un único game loop de zona.
   const zone = new ZoneState();
+  const world = new WorldState();
   registerMovementHandlers(net, zone);
-  startGameLoop(zone);
-  console.log("[movement] game loop iniciado");
+  startZoneSimulation(zone, world);
+  console.log(`[world] simulación de zona iniciada (${world.total} mobs)`);
 }
 
 main().catch((err) => {

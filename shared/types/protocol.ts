@@ -105,15 +105,28 @@ export interface PlayerSnapshot {
   y: number;
 }
 
+/** Vista de un mob (enemigo) dentro de un snapshot de mundo. Solo mobs VIVOS. */
+export interface MobSnapshot {
+  mobId: string;
+  type: string;
+  name: string;
+  x: number;
+  y: number;
+  hp: number;
+  maxHp: number;
+  level: number;
+}
+
 /**
  * `worldSnapshot` (servidor -> cliente): estado autoritativo de la zona en un
- * tick. Se envía cada tick (~15 Hz) y también inmediatamente tras el spawn.
- * Contiene a TODOS los jugadores presentes; el cliente deduce altas y bajas
- * comparando qué `characterId` aparecen o desaparecen entre snapshots.
+ * tick. Se envía cada tick (~15 Hz). Contiene a TODOS los jugadores y mobs
+ * vivos presentes; el cliente deduce altas y bajas (entradas, muertes, respawns)
+ * comparando qué `characterId` / `mobId` aparecen o desaparecen entre snapshots.
  */
 export interface WorldSnapshotPayload {
   tick: number;
   players: PlayerSnapshot[];
+  mobs: MobSnapshot[];
 }
 
 /**
