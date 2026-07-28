@@ -272,3 +272,29 @@ por su brillo:
 - Crafting/profesiones (relacionado con los "materiales de fabricación
   raros" de los World Bosses).
 - Sistema de misiones/quests más allá de las Class Change Quest.
+
+## 6. Jugabilidad y controles
+
+### 6.1 Perspectiva y cámara en 3.ª persona
+- Rotación de cámara: mantener clic derecho + mover ratón (360°).
+- Zoom: rueda del ratón (scroll).
+- Fijación de objetivo: clic izquierdo sobre enemigo o jugador.
+
+### 6.2 Movimiento del personaje
+- W/S: adelante/atrás. A/D: girar izquierda/derecha.
+- Clic izquierdo en suelo: movimiento point & click.
+- Espacio: saltar. X: sentarse/descansar (acelera regen HP/MP).
+- R: alternar correr/caminar.
+- Z (o doble clic izq.): auto-ataque físico.
+- V (o espacio sobre ítem): recoger botín del suelo.
+
+### 6.3 Habilidades y consumibles
+- Barra principal (teclas 1-0): asignadas arrastrando desde el menú de
+  habilidades (K). Teclas 1-6: rotación de habilidades activas (combos,
+  stuns). Teclas 7-0: buffs temporales y consumibles de emergencia.
+- Barra secundaria (F1-F12): segunda línea de habilidades pasivas, auras
+  o soporte.
+
+### 6.4 Atajos de interfaz
+I: Inventario. K: Habilidades. C: Ficha de personaje. Q: Misiones.
+M: Mapa/minimapa. F: Lista de amigos. G: Ventana de gremio.
