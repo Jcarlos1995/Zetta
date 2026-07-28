@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    // --- Salida y versión de lenguaje ---
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "./dist",
+    "rootDirs": ["./src", "../shared"],
+
+    // --- Rigor de tipos (importante en un servidor autoritativo) ---
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // --- Interop y calidad de vida ---
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "sourceMap": true,
+
+    // --- Permite importar los tipos compartidos desde ../shared ---
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["../shared/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "../shared/**/*.ts"]
+}

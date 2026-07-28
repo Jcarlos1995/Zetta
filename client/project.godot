@@ -1,0 +1,16 @@
+; Archivo de configuración del proyecto Godot 4.
+; config_version=5 corresponde a Godot 4.x.
+; Puedes abrir este proyecto con: Godot 4 -> Importar -> selecciona esta carpeta.
+
+config_version=5
+
+[application]
+
+config/name="MMORPG - Zetta"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/description="Cliente Godot 4 del MMORPG. Solo renderiza y envía inputs; el servidor es autoritativo."
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

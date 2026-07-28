@@ -1,0 +1,21 @@
+# --- Node / servidor ---
+node_modules/
+server/dist/
+server/.env
+*.log
+
+# --- Godot 4 ---
+client/.godot/
+client/.import/
+client/export.cfg
+client/export_presets.cfg
+*.translation
+
+# --- Sistema operativo / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Claude Code (config local, no compartir) ---
+.claude/settings.local.json
