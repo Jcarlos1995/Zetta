@@ -121,9 +121,19 @@ test-combat-client.mjs (rango, cooldown, muerte, XP, respawn, persistencia);
 regresión de auth/movement/world en verde.
 * Cómo verificar combat: `npx tsx scripts/test-combat-math.ts` y
 `node scripts/test-combat-client.mjs`.
-* Cliente Godot mínimo IMPLEMENTADO (2026-07-28, en la laptop), con
-VERIFICACIÓN RUNTIME PENDIENTE (en la laptop no hay Godot; probar en el
-escritorio). Login/registro, mundo con reconciliación de worldSnapshot
+* Cliente Godot mínimo COMPLETADO y VERIFICADO end-to-end (2026-07-28, en el
+ESCRITORIO con Godot 4.7.1, contra el servidor de la laptop por LAN).
+Login/registro, movimiento WASD, ataque por clic, daño flotante y HUD
+funcionando. BUG ENCONTRADO Y CORREGIDO en la verificación: el suelo de la
+zona es un ColorRect (nodo Control) de 1000x1000; con el mouse_filter por
+defecto (STOP) se tragaba TODOS los clics en la fase GUI y _unhandled_input
+nunca se ejecutaba, así que el ataque por clic no hacía nada (el teclado sí
+funcionaba porque WASD se lee por polling, no por eventos). Fix: asignar
+ground.mouse_filter = Control.MOUSE_FILTER_IGNORE. LECCIÓN: cualquier Control
+que se use como fondo/decorado en el mundo debe llevar MOUSE_FILTER_IGNORE.
+El servidor NO tenía ningún fallo: test-combat-client.mjs pasó los 16 chequeos
+contra la laptop antes de tocar el cliente. Login/registro, mundo con
+reconciliación de worldSnapshot
 (jugadores + mobs, interpolación), WASD libre → moveInput, clic sobre mob →
 attack, daño flotante y HUD nivel/XP. UI construida por código; escenas
 mínimas. Ver docs/design/modulo_cliente.md. La URL del servidor está en
