@@ -1,15 +1,23 @@
-; Archivo de configuración del proyecto Godot 4.
-; config_version=5 corresponde a Godot 4.x.
-; Puedes abrir este proyecto con: Godot 4 -> Importar -> selecciona esta carpeta.
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
 config/name="MMORPG - Zetta"
-run/main_scene="res://scenes/ui/login.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
 config/description="Cliente Godot 4 del MMORPG. Solo renderiza y envía inputs; el servidor es autoritativo."
+run/main_scene="res://scenes/ui/login.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
