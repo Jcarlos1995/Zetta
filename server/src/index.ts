@@ -15,6 +15,7 @@ import { testConnection } from "./db/pool.js";
 import { initSchema } from "./db/schema.js";
 import { connectRedis } from "./cache/redis.js";
 import { registerAuthHandlers } from "./modules/auth/authHandlers.js";
+import { createHttpHandler } from "./web/httpRoutes.js";
 import { ZoneState } from "./modules/movement/zoneState.js";
 import { registerMovementHandlers } from "./modules/movement/movementHandlers.js";
 import { startGameLoop } from "./modules/movement/gameLoop.js";
@@ -30,8 +31,9 @@ async function main(): Promise<void> {
   await connectRedis();
   console.log("[cache] conectado a Redis");
 
-  // 2. Red + módulos.
-  const net = createNetworkServer(PORT);
+  // 2. Red + módulos. El servidor sirve la web de registro (HTTP) y el juego
+  // (WebSocket) en el mismo puerto.
+  const net = createNetworkServer(PORT, createHttpHandler());
   registerAuthHandlers(net.router);
 
   // 3. Mundo en tiempo real: estado de la zona + handlers + game loop.
