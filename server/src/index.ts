@@ -1,34 +1,42 @@
 /**
  * Punto de entrada del servidor autoritativo.
  *
- * Por ahora solo levanta un servidor WebSocket mínimo para verificar que el
- * stack funciona (Node + TS + ws). La lógica real vivirá en src/modules/*,
- * y este archivo se limitará a inicializar cada módulo y enrutar mensajes.
+ * Este archivo solo ENSAMBLA: crea el servidor de red, registra los handlers
+ * de cada módulo y arranca. No debe contener lógica de juego.
  *
- * IMPORTANTE (regla de arquitectura): el servidor es la única autoridad sobre
- * el estado del mundo. El cliente solo envía inputs y renderiza lo que el
- * servidor responde. No mover lógica de juego al cliente.
+ * IMPORTANTE (arquitectura): el servidor es la única autoridad sobre el estado
+ * del mundo. El cliente solo envía inputs y renderiza lo que el servidor
+ * responde. Todo el RNG (drops, encantamiento, daño) se calcula aquí.
  */
 import "dotenv/config";
-import { WebSocketServer } from "ws";
+import { createNetworkServer } from "./network/server.js";
+import type {
+  HelloPayload,
+  NetMessage,
+  WelcomePayload,
+} from "@shared/types/protocol.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
 
-const wss = new WebSocketServer({ port: PORT });
+const net = createNetworkServer(PORT);
 
-wss.on("listening", () => {
-  console.log(`[server] WebSocket escuchando en ws://localhost:${PORT}`);
-});
+// --------------------------------------------------------------------------
+// Handler TEMPORAL del handshake (milestone 1 del módulo network).
+// Valida el circuito completo de transporte sin lógica de juego. Se retirará
+// cuando existan los módulos reales (auth registrará su propio handler).
+// --------------------------------------------------------------------------
+net.router.register("hello", (connection, message) => {
+  const payload = message.payload as HelloPayload;
+  console.log(
+    `[hello] ${connection.id} clientVersion=${payload?.clientVersion ?? "?"}`,
+  );
 
-wss.on("connection", (socket) => {
-  console.log("[server] cliente conectado");
-
-  // Eco temporal: confirma ida y vuelta de mensajes. Se reemplazará por el
-  // enrutador de mensajes real cuando definamos el protocolo de red.
-  socket.on("message", (data) => {
-    console.log("[server] mensaje recibido:", data.toString());
-    socket.send(JSON.stringify({ type: "echo", payload: data.toString() }));
-  });
-
-  socket.on("close", () => console.log("[server] cliente desconectado"));
+  const welcome: NetMessage<WelcomePayload> = {
+    type: "welcome",
+    payload: {
+      connectionId: connection.id,
+      serverTime: Date.now(),
+    },
+  };
+  connection.send(welcome);
 });

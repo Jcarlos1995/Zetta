@@ -1,22 +1,55 @@
 /**
  * FUENTE DE VERDAD DEL PROTOCOLO DE RED (cliente <-> servidor).
  *
- * El servidor (TypeScript) importa estos tipos directamente. El cliente
- * (Godot / GDScript) NO puede importar TypeScript, así que debe replicar
- * manualmente este contrato. Cualquier cambio aquí obliga a actualizar el
- * lado GDScript. Mantener ambos lados sincronizados es responsabilidad
- * explícita del desarrollador (ver CLAUDE.md, regla 6).
+ * Este archivo contiene SOLO TIPOS (interfaces y uniones de literales). No
+ * exporta ningún valor de runtime, así que cuando el servidor lo importa con
+ * `import type { ... }`, la importación DESAPARECE al compilar: en ejecución
+ * no hay ninguna resolución de la carpeta shared/. Por eso el alias @shared/*
+ * es seguro (solo lo usa el chequeo de tipos de TypeScript).
  *
- * Todavía NO define mensajes de módulos concretos: eso se irá añadiendo a
- * medida que diseñemos cada módulo (movimiento, combate, etc.). Por ahora
- * solo fija la ENVOLTURA común de todo mensaje.
+ * El cliente (Godot / GDScript) NO puede importar TypeScript: debe replicar
+ * manualmente este contrato. Cualquier cambio aquí obliga a actualizar el
+ * lado GDScript (CLAUDE.md, regla 6).
  */
 
-/** Identificador de tipo de mensaje. Se ampliará por módulo. */
-export type MessageType = "echo";
+// ============================================================================
+// Nombres de mensajes
+// Se amplían módulo a módulo. Añadir aquí cada nuevo `type` para tener typo
+// safety en el resto del código.
+// ============================================================================
 
-/** Envoltura común: todo mensaje viaja como { type, payload }. */
+/** Mensajes que el CLIENTE envía al SERVIDOR. */
+export type ClientMessageType = "hello";
+
+/** Mensajes que el SERVIDOR envía al CLIENTE. */
+export type ServerMessageType = "welcome";
+
+// ============================================================================
+// Envoltura común
+// Todo mensaje, en ambos sentidos, viaja como { type, payload }.
+// ============================================================================
+
 export interface NetMessage<T = unknown> {
-  type: MessageType;
+  /** Discriminador: decide a qué handler va el mensaje. */
+  type: string;
+  /** Contenido específico del mensaje. */
   payload: T;
+}
+
+// ============================================================================
+// Payloads por mensaje
+// ============================================================================
+
+/** `hello` (cliente -> servidor): saludo inicial tras conectar. */
+export interface HelloPayload {
+  /** Versión del cliente, para futuros chequeos de compatibilidad. */
+  clientVersion: string;
+}
+
+/** `welcome` (servidor -> cliente): confirmación del handshake. */
+export interface WelcomePayload {
+  /** Id que el servidor asignó a esta conexión. */
+  connectionId: string;
+  /** Hora del servidor en epoch ms (útil luego para sincronización). */
+  serverTime: number;
 }

@@ -1,11 +1,9 @@
 {
   "compilerOptions": {
-    // --- Salida y versión de lenguaje ---
+    // --- Versión de lenguaje y sistema de módulos ---
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "outDir": "./dist",
-    "rootDirs": ["./src", "../shared"],
 
     // --- Rigor de tipos (importante en un servidor autoritativo) ---
     "strict": true,
@@ -17,13 +15,16 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "sourceMap": true,
 
-    // --- Permite importar los tipos compartidos desde ../shared ---
+    // --- Alias para importar los tipos compartidos (solo type-checking) ---
     "baseUrl": ".",
     "paths": {
       "@shared/*": ["../shared/*"]
-    }
+    },
+
+    // En desarrollo ejecutamos con tsx; usamos tsc solo para chequear tipos.
+    // El build/start de producción se añadirá al llegar al despliegue.
+    "noEmit": true
   },
   "include": ["src/**/*.ts", "../shared/**/*.ts"]
 }
