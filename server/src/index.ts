@@ -1,8 +1,9 @@
 /**
  * Punto de entrada del servidor autoritativo.
  *
- * Este archivo solo ENSAMBLA: crea el servidor de red, registra los handlers
- * de cada módulo y arranca. No debe contener lógica de juego.
+ * Solo ENSAMBLA: conecta la infraestructura (PostgreSQL, Redis), crea el
+ * servidor de red y registra los handlers de cada módulo. Nada de lógica de
+ * juego aquí.
  *
  * IMPORTANTE (arquitectura): el servidor es la única autoridad sobre el estado
  * del mundo. El cliente solo envía inputs y renderiza lo que el servidor
@@ -10,33 +11,28 @@
  */
 import "dotenv/config";
 import { createNetworkServer } from "./network/server.js";
-import type {
-  HelloPayload,
-  NetMessage,
-  WelcomePayload,
-} from "@shared/types/protocol.js";
+import { testConnection } from "./db/pool.js";
+import { initSchema } from "./db/schema.js";
+import { connectRedis } from "./cache/redis.js";
+import { registerAuthHandlers } from "./modules/auth/authHandlers.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
 
-const net = createNetworkServer(PORT);
+async function main(): Promise<void> {
+  // 1. Infraestructura: debe estar lista antes de aceptar jugadas.
+  await testConnection();
+  console.log("[db] conectado a PostgreSQL");
+  await initSchema();
 
-// --------------------------------------------------------------------------
-// Handler TEMPORAL del handshake (milestone 1 del módulo network).
-// Valida el circuito completo de transporte sin lógica de juego. Se retirará
-// cuando existan los módulos reales (auth registrará su propio handler).
-// --------------------------------------------------------------------------
-net.router.register("hello", (connection, message) => {
-  const payload = message.payload as HelloPayload;
-  console.log(
-    `[hello] ${connection.id} clientVersion=${payload?.clientVersion ?? "?"}`,
-  );
+  await connectRedis();
+  console.log("[cache] conectado a Redis");
 
-  const welcome: NetMessage<WelcomePayload> = {
-    type: "welcome",
-    payload: {
-      connectionId: connection.id,
-      serverTime: Date.now(),
-    },
-  };
-  connection.send(welcome);
+  // 2. Red + módulos.
+  const net = createNetworkServer(PORT);
+  registerAuthHandlers(net.router);
+}
+
+main().catch((err) => {
+  console.error("[server] fallo al arrancar:", err);
+  process.exit(1);
 });

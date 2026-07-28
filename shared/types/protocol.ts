@@ -13,20 +13,17 @@
  */
 
 // ============================================================================
-// Nombres de mensajes
-// Se amplían módulo a módulo. Añadir aquí cada nuevo `type` para tener typo
-// safety en el resto del código.
+// Nombres de mensajes (se amplían módulo a módulo)
 // ============================================================================
 
 /** Mensajes que el CLIENTE envía al SERVIDOR. */
-export type ClientMessageType = "hello";
+export type ClientMessageType = "register" | "login";
 
 /** Mensajes que el SERVIDOR envía al CLIENTE. */
-export type ServerMessageType = "welcome";
+export type ServerMessageType = "authResult";
 
 // ============================================================================
-// Envoltura común
-// Todo mensaje, en ambos sentidos, viaja como { type, payload }.
+// Envoltura común: todo mensaje viaja como { type, payload }.
 // ============================================================================
 
 export interface NetMessage<T = unknown> {
@@ -37,19 +34,37 @@ export interface NetMessage<T = unknown> {
 }
 
 // ============================================================================
-// Payloads por mensaje
+// Payloads — módulo auth
 // ============================================================================
 
-/** `hello` (cliente -> servidor): saludo inicial tras conectar. */
-export interface HelloPayload {
-  /** Versión del cliente, para futuros chequeos de compatibilidad. */
-  clientVersion: string;
+/** Credenciales compartidas por `register` y `login`. */
+export interface CredentialsPayload {
+  username: string;
+  password: string;
 }
 
-/** `welcome` (servidor -> cliente): confirmación del handshake. */
-export interface WelcomePayload {
-  /** Id que el servidor asignó a esta conexión. */
-  connectionId: string;
-  /** Hora del servidor en epoch ms (útil luego para sincronización). */
-  serverTime: number;
+export type RegisterPayload = CredentialsPayload;
+export type LoginPayload = CredentialsPayload;
+
+/** Vista del personaje que se envía al cliente tras autenticar. */
+export interface CharacterSnapshot {
+  id: string;
+  name: string;
+  class: string;
+  level: number;
+  experience: number;
+  posX: number;
+  posY: number;
+  kripv: number;
+}
+
+/** `authResult` (servidor -> cliente): resultado de register o login. */
+export interface AuthResultPayload {
+  success: boolean;
+  /** Motivo del fallo (solo si success = false). */
+  error?: string;
+  /** Token de sesión (solo si success = true). */
+  sessionToken?: string;
+  /** Personaje autenticado (solo si success = true). */
+  character?: CharacterSnapshot;
 }
